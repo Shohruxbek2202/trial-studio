@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Trial Studio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">TS</span><div><b>Trial Studio</b><small>ShohruxDigital</small></div></div>
+  <div class="kpis">
+    <div class="kpi"><small>Joylangan trial</small><b id="k-joy">–</b></div>
+    <div class="kpi"><small>Jami ko'rish</small><b id="k-views">–</b></div>
+    <div class="kpi"><small>Eng yaxshi variant</small><b id="k-best">–</b></div>
+  </div>
+  <div class="chip" id="vazifa" hidden></div>
+  <button class="btn primary" id="ulash">Instagram ulash</button>
+</header>
+
+<main>
+  <section class="col" id="c1">
+    <div class="ch"><h2>Sizning reels</h2>
+      <div><button class="ghost" id="yangila" title="Instagram'dan qayta yuklash">↻</button>
+      <label class="btn ghost">+ video yuklash<input type="file" id="upload" accept="video/*" hidden></label></div></div>
+    <div id="reels" class="grid3"></div>
+  </section>
+
+  <section class="col" id="c2">
+    <div class="ch"><h2>Dvigatel</h2></div>
+    <div id="dv-bosh" class="bosh">Chapdan reels tanlang</div>
+    <div id="dv" hidden>
+      <video id="pv" controls muted playsinline></video>
+      <div id="sifat" class="sifat"></div>
+      <label class="fld" id="lp-b">Asl fayl yo'li (ixtiyoriy)
+        <div class="row"><input id="lp" placeholder="~/Downloads/asl.mov"><button class="ghost" id="lp-ok">Almashtir</button></div></label>
+      <div class="hint">Reels tanlandi — variantlar avtomatik yasaladi (o'ngda chiqadi).</div>
+      <details class="qolda"><summary>Qo'lda variant (ixtiyoriy)</summary>
+      <button class="btn" id="stt">Matnga aylantir</button>
+      <div id="gaplar" class="gaplar"></div>
+      <div class="turlar" id="turlar">
+        <button data-t="cold_open">Cold open</button>
+        <button data-t="qisqa">Qisqa</button>
+        <button data-t="hook_matn">Hook matn</button>
+        <button data-t="bosh_kes">Bosh kes</button>
+        <button data-t="tezlik">Tezlik 1.1x</button>
+      </div>
+      <input id="hook" placeholder="Hook matni (Hook matn uchun)" hidden>
+      <input id="izoh" placeholder="Izoh (variant uchun)">
+      <div id="hint" class="hint"></div>
+      <button class="btn primary" id="yasash">Yasash</button>
+      </details>
+    </div>
+  </section>
+
+  <section class="col" id="c3">
+    <div class="ch"><h2>Tayyor trial reels</h2><button class="btn primary" id="joyla" disabled>Trial'ga joylash</button></div>
+    <div id="navbat"></div>
+    <div id="variantlar" class="grid2"></div>
+  </section>
+</main>
+
+<section class="natija">
+  <div class="ch"><h2>Natija</h2><button class="ghost" id="n-yangila">Yangilash</button></div>
+  <table><thead><tr><th>Variant</th><th>Joylandi</th><th>Ko'rish</th><th>Asl ko'rish</th><th>Qamrov</th><th>O'rt. ko'rish (s)</th><th>Saqlash</th><th>Ulashish</th><th>Izoh</th></tr></thead>
+  <tbody id="nt"><tr><td colspan="9" class="mut">Hali joylanmagan</td></tr></tbody></table>
+</section>
+
+<div class="modal" id="modal" hidden><div class="mbox">
+  <p id="mtext"></p>
+  <select id="m-soat"><option value="4">Navbat: har 4 soatda bittadan</option><option value="8">Navbat: har 8 soatda bittadan</option><option value="24">Navbat: kuniga bittadan</option><option value="">Hammasini hozir</option></select>
+  <div class="row"><button class="ghost" id="m-yoq">Bekor</button><button class="btn primary" id="m-ha">Davom etish</button></div>
+</div></div>
+<div class="modal" id="u-modal" hidden><div class="mbox">
+  <p><b>Instagram ulash</b></p>
+  <p class="mut">Token qanday olinadi: QOLLANMA.md dagi 3-qadam. Token faqat shu kompyuter yoki serverda saqlanadi.</p>
+  <input id="u-token" type="password" autocomplete="off" placeholder="Instagram token">
+  <div class="row"><button class="ghost" id="u-yoq">Bekor</button><button class="btn primary" id="u-ha">Ulash</button></div>
+</div></div>
+<div class="toast" id="toast" hidden></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

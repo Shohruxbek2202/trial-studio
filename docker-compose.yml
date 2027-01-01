@@ -1,0 +1,19 @@
+# Server uchun: ilova + Caddy (HTTPS sertifikatini o'zi oladi). .env da DOMEN va PAROL bo'lishi shart
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    environment:
+      PUBLIC_URL: https://${DOMEN:?.env ga DOMEN yozing}
+      PAROL: ${PAROL:?.env ga PAROL yozing}
+      GRADUATION: ${GRADUATION:-MANUAL}
+      PORT: 8787
+    volumes: ["./data:/app/data"]
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    command: caddy reverse-proxy --from ${DOMEN} --to app:8787
+    ports: ["80:80", "443:443"]
+    volumes: ["caddy:/data"]
+volumes:
+  caddy:

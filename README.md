@@ -1,0 +1,1 @@
+QOLLANMA.md
