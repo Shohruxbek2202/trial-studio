@@ -131,6 +131,17 @@ $('#u-ha').onclick = async () => {
   try { await api('/api/ulash', {method: 'POST', body: {token: $('#u-token').value}}); $('#u-token').value = ''; $('#u-modal').hidden = true; loadHolat(); loadReels(true) } catch (e) { toast(e.message) }
 };
 
+async function loadAvto() {
+  const {soat} = await api('/api/avto-rejim');
+  $('#avto').textContent = soat ? `Avto: har ${soat} soatda` : "Avto: o'chiq";
+  $('#avto').classList.toggle('primary', !!soat); if (soat) $('#a-soat').value = soat;
+}
+$('#avto').onclick = () => $('#a-modal').hidden = false;
+$('#a-yoq').onclick = () => $('#a-modal').hidden = true;
+$('#a-ha').onclick = async () => {
+  try { await api('/api/avto-rejim', {method: 'POST', body: {soat: +$('#a-soat').value, tasdiq: true}}); $('#a-modal').hidden = true; loadAvto(); loadNavbat() } catch (e) { toast(e.message) }
+};
+
 async function loadNatija() {
   let n = []; try { n = await api('/api/natija') } catch (e) { toast(e.message) }
   const v = x => (x.insights || {});
@@ -144,4 +155,4 @@ async function loadNatija() {
 $('#yangila').onclick = () => loadReels(true);
 $('#n-yangila').onclick = loadNatija;
 setInterval(loadNavbat, 60000);
-loadHolat(); loadReels(); loadVar(); loadNavbat(); loadNatija();
+loadHolat(); loadAvto(); loadReels(); loadVar(); loadNavbat(); loadNatija();

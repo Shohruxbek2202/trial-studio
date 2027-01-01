@@ -12,7 +12,7 @@ Foydalanuvchi bilan o'zbekcha, oddiy tilda gaplash. Ko'pchiligi dasturchi emas. 
 
 ## Qat'iy
 - Tokenni chatda so'rama, `data/token.json` va `.env` ni o'qima va chop etma. Token chatga tushib qolsa: Meta panelida yangisini olishni ayt.
-- `/api/joyla` ni o'zing chaqirma: bu haqiqiy post chiqaradi.
+- `/api/joyla` va `/api/avto-rejim` ni o'zing chaqirma: ular haqiqiy post chiqaradi. Avto rejimni foydalanuvchi panelda o'zi yoqadi.
 - PAROL'siz tashqariga ochma. `data/` ni git'ga qo'shma va o'chirma.
 
 ## Kod

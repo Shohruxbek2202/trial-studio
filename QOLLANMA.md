@@ -65,11 +65,14 @@ Meta menyusi o'zgargan bo'lsa, rasmiy yo'riqnoma: https://developers.facebook.co
 4. «Trial'ga joylash»: navbatga (har 4, 8 yoki 24 soatda bittadan) yoki hammasini hozir.
 5. «Natija» jadvalida ko'rishlarni solishtiring.
 
+**Avto rejim.** Tepadagi «Avto» tugmasidan oraliqni tanlab, bir marta yoqasiz. Keyin dastur reelslaringizni ko'p ko'rilganidan boshlab o'zi oladi, variant yasaydi va har 4, 8 yoki 24 soatda bittadan o'zi trial qilib joylaydi. Har birini tasdiqlash so'ralmaydi. Standart holatda o'chiq, istalgan payt o'chirsa bo'ladi.
+
 Birinchi videoda ovoz tanish modeli yuklanadi (taxminan 800 MB, bir marta).
 
 ## Bilib qo'ying
 
-- Dastur o'zi hech narsa joylamaydi: faqat siz tasdiqlagan variantlar navbatga tushadi.
+- Avto rejim o'chiq bo'lsa, faqat siz tasdiqlagan variantlar joylanadi.
+- Ovoz o'zbek va rus tilida yaxshi yoziladi. Inglizcha videoda matn xato chiqadi va izohga tushadi: bunday reelslar bo'lsa, avto rejimni yoqmang.
 - Xato chiqsa, navbat to'xtaydi va sababini yozadi. Xatoli qatorni o'chirsangiz, davom etadi.
 - Standart holatda yaxshi ketgan trial'ni obunachilarga o'zingiz ochasiz. Instagram o'zi ochsin desangiz, .env da `GRADUATION=SS_PERFORMANCE`.
 - Meta API orqali 24 soatda ko'pi bilan 50–100 ta post chegarasi bor (hujjatida ikkala raqam ham uchraydi). Yangi akkauntda kuniga 2–3 tadan boshlang.

@@ -284,6 +284,61 @@ def avto(sid: str):
     return vazifa(avto_job, sid)
 
 
+# to'liq avto (standart o'chiq): reelsni o'zi tanlaydi, variant yasaydi, navbatga qo'yadi
+def avto_oqi():
+    return {"soat": 0, "otkazilgan": [], **jl(DATA / "avto.json", {})}
+
+
+def avto_yoz(**k):
+    (DATA / "avto.json").write_text(json.dumps({**avto_oqi(), **k}))
+
+
+def avto_nomzod(reels, otkazilgan, ishlatilgan):
+    """eng ko'p ko'rilgan, hali ishlatilmagan va Instagram videosini beradigan reels"""
+    bor = [m for m in reels if m["id"] not in otkazilgan and m["id"] not in ishlatilgan and ig.host_ok(m.get("media_url") or "")]
+    return max(bor, key=lambda m: m.get("views") or 0, default=None)
+
+
+def oxirgi_joylash():
+    p = DATA / "joylangan.jsonl"
+    q = p.read_text().splitlines() if p.exists() else []
+    return time.mktime(time.strptime(json.loads(q[-1])["vaqt"], "%Y-%m-%d %H:%M")) if q else 0
+
+
+def avto_tola(prog):
+    m = avto_nomzod(get_reels(1), avto_oqi()["otkazilgan"], {v.get("src") for v in variantlar()})
+    if not m:
+        return {"variantlar": []}
+    sid = m["id"]
+    try:
+        source_sync(sid, {})
+        ids = avto_job(sid, prog)["variantlar"]
+    except Exception:  # ovozsiz yoki buzuq video: qayta urinmaydi, keyingisiga o'tadi
+        avto_yoz(otkazilgan=[*avto_oqi()["otkazilgan"], sid])
+        raise
+    n = avto_oqi()["soat"]
+    if n:  # variant yasalayotganda o'chirilgan bo'lsa, joylanmaydi
+        navbat.qosh(ids, n, max(time.time(), oxirgi_joylash() + n * 3600), avto=True)
+    return {"variantlar": ids}
+
+
+@app.get("/api/avto-rejim")
+def avto_get():
+    return {"soat": avto_oqi()["soat"]}
+
+
+@app.post("/api/avto-rejim")
+def avto_set(body: dict):
+    n = body.get("soat")
+    if n not in (0, 4, 8, 24):
+        raise HTTPException(400, "noto'g'ri oraliq")
+    if n and body.get("tasdiq") is not True:
+        raise HTTPException(400, "tasdiq kerak")
+    avto_yoz(soat=n)
+    navbat.avto_ochir()  # o'chirilganda ham, oraliq o'zgarganda ham eski avto navbat bekor
+    return {"soat": n}
+
+
 def joyla_job(ids, prog):
     c, uid = ig.client()
     items = []
@@ -328,7 +383,7 @@ def navbat_job(vid, prog):
 
 def soat():
     """har daqiqada: vaqti kelgan variantni joylash, haftada bir tokenni uzaytirish"""
-    keyin = 0
+    keyin = avto_keyin = 0
     while True:
         try:
             if time.time() > keyin:
@@ -338,6 +393,9 @@ def soat():
             if vid:
                 navbat.belgila(vid, "joylanmoqda")
                 vazifa(navbat_job, vid)
+            elif avto_oqi()["soat"] and ig.hisob() and not navbat.oqi() and time.time() > avto_keyin:
+                avto_keyin = time.time() + 3600  # xato yoki yangi reels yo'q bo'lsa, soatiga bir urinadi
+                vazifa(avto_tola)
         except Exception as e:
             print("navbat:", e, flush=True)
         time.sleep(60)

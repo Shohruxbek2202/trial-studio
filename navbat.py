@@ -18,14 +18,14 @@ def yoz(q):
     tmp.replace(F)
 
 
-def qosh(ids, soat, hozir=None):
+def qosh(ids, soat, hozir=None, avto=False):
     with QULF:
         q = oqi()
         bor = {x["id"] for x in q}
         t = max([hozir or time.time()] + [x["vaqt"] + soat * 3600 for x in q if x["holat"] == "kutmoqda"])
         for i in ids:
             if i not in bor:
-                q.append({"id": i, "vaqt": t, "holat": "kutmoqda", "xabar": ""})
+                q.append({"id": i, "vaqt": t, "holat": "kutmoqda", "xabar": "", "avto": avto})
                 t += soat * 3600
         yoz(q)
         return q
@@ -34,6 +34,11 @@ def qosh(ids, soat, hozir=None):
 def ochir(vid):
     with QULF:
         yoz([x for x in oqi() if x["id"] != vid or x["holat"] == "joylanmoqda"])
+
+
+def avto_ochir():
+    with QULF:
+        yoz([x for x in oqi() if not (x.get("avto") and x["holat"] == "kutmoqda")])
 
 
 def belgila(vid, holat, xabar=""):

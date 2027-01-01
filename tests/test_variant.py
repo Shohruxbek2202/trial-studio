@@ -124,3 +124,30 @@ def test_token(tmp_path, monkeypatch):
     assert ig.ula(" eski ") == "men" and ig.hisob()["token"] == "eski" and (tmp_path / "t.json").stat().st_mode & 0o77 == 0
     ig.token_yangila(); assert ig.hisob()["token"] == "eski"  # hali yangi, tegilmaydi
     ig._saqla({**ig.hisob(), "yangilangan": 0}); ig.token_yangila(); assert ig.hisob()["token"] == "yangi"
+
+
+def test_avto_rejim(tmp_path, monkeypatch):
+    import app
+    from fastapi.testclient import TestClient
+    (tmp_path / "out").mkdir()
+    monkeypatch.setattr(app, "DATA", tmp_path); monkeypatch.setattr(navbat, "F", tmp_path / "n.json")
+    u = "https://a.cdninstagram.com/v.mp4"
+    monkeypatch.setattr(app, "get_reels", lambda y=0: [{"id": "a", "views": 5, "media_url": u}, {"id": "b", "views": 9, "media_url": u}, {"id": "c", "views": 99}])
+    monkeypatch.setattr(app, "source_sync", lambda s, b: None)
+    c = TestClient(app.app, base_url="http://localhost")
+    assert c.get("/api/avto-rejim").json() == {"soat": 0}  # standart o'chiq
+    assert c.post("/api/avto-rejim", json={"soat": 8}).status_code == 400 and app.avto_oqi()["soat"] == 0
+    assert c.post("/api/avto-rejim", json={"soat": 8, "tasdiq": True}).status_code == 200
+
+    def buzuq(s, p): raise RuntimeError("ovoz yo'q")
+    monkeypatch.setattr(app, "avto_job", buzuq)
+    with pytest.raises(RuntimeError): app.avto_tola(None)
+    assert app.avto_oqi()["otkazilgan"] == ["b"] and app.avto_oqi()["soat"] == 8  # eng ko'p ko'rilgani, c ning videosi yo'q
+    (tmp_path / "joylangan.jsonl").write_text(json.dumps({"vaqt": app.time.strftime("%Y-%m-%d %H:%M"), "media_id": "1", "variant": "v"}) + "\n")
+    monkeypatch.setattr(app, "avto_job", lambda s, p: {"variantlar": [s + "1", s + "2"]})
+    app.avto_tola(None)
+    q = navbat.oqi()
+    assert [x["id"] for x in q] == ["a1", "a2"] and q[0]["vaqt"] > app.time.time() + 7.9 * 3600  # oxirgi joylashdan 8 soat keyin
+    navbat.qosh(["qolda"], 4)
+    c.post("/api/avto-rejim", json={"soat": 0})
+    assert [x["id"] for x in navbat.oqi()] == ["qolda"]  # o'chirilganda faqat avto navbat ketadi
