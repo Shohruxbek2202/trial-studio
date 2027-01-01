@@ -1,6 +1,7 @@
 # Trial Studio: FastAPI. Instagram ulash, reels ro'yxati, manba, STT, variantlar, trial joylash, navbat, natija.
 import base64, contextlib, json, os, re, secrets, shutil, subprocess, sys, threading, time, uuid
 from concurrent.futures import ThreadPoolExecutor
+from itertools import zip_longest
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -306,18 +307,22 @@ def oxirgi_joylash():
 
 
 def avto_tola(prog):
-    m = avto_nomzod(get_reels(1), avto_oqi()["otkazilgan"], {v.get("src") for v in variantlar()})
-    if not m:
-        return {"variantlar": []}
-    sid = m["id"]
-    try:
-        source_sync(sid, {})
-        ids = avto_job(sid, prog)["variantlar"]
-    except Exception:  # ovozsiz yoki buzuq video: qayta urinmaydi, keyingisiga o'tadi
-        avto_yoz(otkazilgan=[*avto_oqi()["otkazilgan"], sid])
-        raise
+    """3 tagacha reels variantlarini aralashtirib navbatga qo'yadi (a1 b1 c1 a2 ...): bir videoning variantlari ketma-ket chiqmasin"""
+    reels, guruh = get_reels(1), []
+    while len(guruh) < 3 and avto_oqi()["soat"]:
+        m = avto_nomzod(reels, avto_oqi()["otkazilgan"], {v.get("src") for v in variantlar()} | {g[0] for g in guruh})
+        if not m:
+            break
+        sid = m["id"]
+        try:
+            source_sync(sid, {})
+            guruh.append((sid, avto_job(sid, prog)["variantlar"]))
+        except Exception as e:  # ovozsiz yoki buzuq video: qayta urinmaydi, keyingisiga o'tadi
+            print("avto:", sid, e, flush=True)
+            avto_yoz(otkazilgan=[*avto_oqi()["otkazilgan"], sid])
+    ids = [v for qator in zip_longest(*(g[1] for g in guruh)) for v in qator if v]
     n = avto_oqi()["soat"]
-    if n:  # variant yasalayotganda o'chirilgan bo'lsa, joylanmaydi
+    if ids and n:  # variant yasalayotganda o'chirilgan bo'lsa, joylanmaydi
         navbat.qosh(ids, n, max(time.time(), oxirgi_joylash() + n * 3600), avto=True)
     return {"variantlar": ids}
 

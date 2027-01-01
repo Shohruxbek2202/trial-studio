@@ -65,7 +65,7 @@ Meta menyusi o'zgargan bo'lsa, rasmiy yo'riqnoma: https://developers.facebook.co
 4. «Trial'ga joylash»: navbatga (har 4, 8 yoki 24 soatda bittadan) yoki hammasini hozir.
 5. «Natija» jadvalida ko'rishlarni solishtiring.
 
-**Avto rejim.** Tepadagi «Avto» tugmasidan oraliqni tanlab, bir marta yoqasiz. Keyin dastur reelslaringizni ko'p ko'rilganidan boshlab o'zi oladi, variant yasaydi va har 4, 8 yoki 24 soatda bittadan o'zi trial qilib joylaydi. Har birini tasdiqlash so'ralmaydi. Standart holatda o'chiq, istalgan payt o'chirsa bo'ladi.
+**Avto rejim.** Tepadagi «Avto» tugmasidan oraliqni tanlab, bir marta yoqasiz. Keyin dastur reelslaringizni ko'p ko'rilganidan boshlab o'zi oladi, variant yasaydi va har 4, 8 yoki 24 soatda bittadan o'zi trial qilib joylaydi. Bitta reelsning variantlari ketma-ket chiqmaydi, 3 tagacha reels navbatlashadi: bizning sinovda bir necha daqiqa oralab qo'yilgan variantlardan odatda faqat birinchisi ko'rilgan (sababi aniq emas). Har birini tasdiqlash so'ralmaydi. Standart holatda o'chiq, istalgan payt o'chirsa bo'ladi.
 
 Birinchi videoda ovoz tanish modeli yuklanadi (taxminan 800 MB, bir marta).
 
